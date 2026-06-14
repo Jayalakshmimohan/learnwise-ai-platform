@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LearnWise AI is a responsive AI-powered learning platform landing page built with semantic HTML, CSS, and vanilla JavaScript.">
+  <title>LearnWise AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="logo" href="#home" aria-label="LearnWise AI home">
+        <span class="logo-mark" aria-hidden="true">✦</span>
+        <span>LearnWise AI</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-panel" id="navPanel">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#ai-buddy">AI Buddy</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" aria-label="Toggle dark mode">🌗</button>
+          <a class="btn btn-ghost" href="#login">Login</a>
+          <a class="btn btn-primary" href="#courses">Get Started</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">AI-powered learning for real-world skills</p>
+        <h1>Learn Smarter, Not Harder — with AI</h1>
+        <p class="hero-text">Discover expert courses, get personalized study plans, and chat with an AI buddy that helps you stay focused from lesson one to career-ready.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-large" href="#courses">Explore Courses</a>
+          <a class="btn btn-secondary btn-large" href="#ai-buddy">Ask AI Buddy</a>
+        </div>
+        <dl class="stats-row" aria-label="Platform statistics">
+          <div>
+            <dt>1,200+</dt>
+            <dd>Courses</dd>
+          </div>
+          <div>
+            <dt>85K+</dt>
+            <dd>Learners</dd>
+          </div>
+          <div>
+            <dt>4.9★</dt>
+            <dd>Avg Rating</dd>
+          </div>
+        </dl>
+      </div>
+
+      <aside class="recommendation-card" aria-label="AI course recommendation">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="ai-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5L12 2z"></path>
+            <path d="M19 14l.8 2.7L22 17.5l-2.2.8L19 21l-.8-2.7-2.2-.8 2.2-.8L19 14z"></path>
+          </svg>
+        </div>
+        <p class="muted">AI Recommendation</p>
+        <h2>Spring Boot Masterclass</h2>
+        <p>Best next step based on your Java progress and backend goals.</p>
+        <div class="match-row">
+          <span>92% match</span>
+          <span>Next: APIs</span>
+        </div>
+        <div class="progress" aria-label="92 percent match">
+          <span style="width: 92%"></span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section compact" aria-labelledby="categories-title">
+      <div class="section-heading">
+        <p class="eyebrow">Course Categories</p>
+        <h2 id="categories-title">Pick a learning lane</h2>
+      </div>
+      <div class="chips" role="list" aria-label="Course category filters">
+        <button class="chip active" type="button" data-filter="All">All</button>
+        <button class="chip" type="button" data-filter="Web Development">Web Development</button>
+        <button class="chip" type="button" data-filter="AI & ML">AI &amp; ML</button>
+        <button class="chip" type="button" data-filter="Cloud">Cloud</button>
+        <button class="chip" type="button" data-filter="UI/UX">UI/UX</button>
+        <button class="chip" type="button" data-filter="Data Science">Data Science</button>
+      </div>
+    </section>
+
+    <section class="section" id="courses" aria-labelledby="courses-title">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="eyebrow">Featured Courses</p>
+          <h2 id="courses-title">Courses matched to your momentum</h2>
+        </div>
+        <label class="search-label" for="courseSearch">
+          <span class="visually-hidden">Search courses</span>
+          <input id="courseSearch" type="search" placeholder="Search courses">
+        </label>
+      </div>
+
+      <div class="course-grid" id="courseGrid">
+        <article class="course-card" data-category="Web Development" data-title="Full Stack Web Development">
+          <div class="course-thumb gradient-one">💻</div>
+          <div class="course-body">
+            <span class="tag">Web Development</span>
+            <h3>Full Stack Web Development</h3>
+            <p>Instructor: Maya Chen</p>
+            <div class="course-meta"><span>★★★★★ 4.8</span><strong>$49</strong></div>
+            <button class="btn btn-primary" type="button">Enroll Now</button>
+          </div>
+        </article>
+
+        <article class="course-card" data-category="AI & ML" data-title="Machine Learning Foundations">
+          <div class="course-thumb gradient-two">🤖</div>
+          <div class="course-body">
+            <span class="tag">AI &amp; ML</span>
+            <h3>Machine Learning Foundations</h3>
+            <p>Instructor: Dr. Aisha Rao</p>
+            <div class="course-meta"><span>★★★★★ 4.9</span><strong>$59</strong></div>
+            <button class="btn btn-primary" type="button">Enroll Now</button>
+          </div>
+        </article>
+
+        <article class="course-card" data-category="Cloud" data-title="AWS Cloud Practitioner Sprint">
+          <div class="course-thumb gradient-three">☁️</div>
+          <div class="course-body">
+            <span class="tag">Cloud</span>
+            <h3>AWS Cloud Practitioner Sprint</h3>
+            <p>Instructor: Noah Williams</p>
+            <div class="course-meta"><span>★★★★☆ 4.7</span><strong>$39</strong></div>
+            <button class="btn btn-primary" type="button">Enroll Now</button>
+          </div>
+        </article>
+
+        <article class="course-card" data-category="UI/UX" data-title="Product Design With Figma">
+          <div class="course-thumb gradient-four">🎨</div>
+          <div class="course-body">
+            <span class="tag">UI/UX</span>
+            <h3>Product Design With Figma</h3>
+            <p>Instructor: Elena Park</p>
+            <div class="course-meta"><span>★★★★★ 4.8</span><strong>$45</strong></div>
+            <button class="btn btn-primary" type="button">Enroll Now</button>
+          </div>
+        </article>
+
+        <article class="course-card" data-category="Data Science" data-title="Python Data Science Bootcamp">
+          <div class="course-thumb gradient-five">📊</div>
+          <div class="course-body">
+            <span class="tag">Data Science</span>
+            <h3>Python Data Science Bootcamp</h3>
+            <p>Instructor: Omar Patel</p>
+            <div class="course-meta"><span>★★★★★ 4.9</span><strong>$55</strong></div>
+            <button class="btn btn-primary" type="button">Enroll Now</button>
+          </div>
+        </article>
+
+        <article class="course-card" data-category="Web Development" data-title="Spring Boot API Developer">
+          <div class="course-thumb gradient-six">🌱</div>
+          <div class="course-body">
+            <span class="tag">Web Development</span>
+            <h3>Spring Boot API Developer</h3>
+            <p>Instructor: Priya Nair</p>
+            <div class="course-meta"><span>★★★★★ 4.9</span><strong>$52</strong></div>
+            <button class="btn btn-primary" type="button">Enroll Now</button>
+          </div>
+        </article>
+
+        <article class="course-card" data-category="AI & ML" data-title="Prompt Engineering for Builders">
+          <div class="course-thumb gradient-seven">✨</div>
+          <div class="course-body">
+            <span class="tag">AI &amp; ML</span>
+            <h3>Prompt Engineering for Builders</h3>
+            <p>Instructor: Liam Brooks</p>
+            <div class="course-meta"><span>★★★★☆ 4.6</span><strong>$35</strong></div>
+            <button class="btn btn-primary" type="button">Enroll Now</button>
+          </div>
+        </article>
+
+        <article class="course-card" data-category="Cloud" data-title="Docker and Kubernetes Essentials">
+          <div class="course-thumb gradient-eight">🚢</div>
+          <div class="course-body">
+            <span class="tag">Cloud</span>
+            <h3>Docker and Kubernetes Essentials</h3>
+            <p>Instructor: Sofia Grant</p>
+            <div class="course-meta"><span>★★★★☆ 4.7</span><strong>$48</strong></div>
+            <button class="btn btn-primary" type="button">Enroll Now</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-state" id="emptyState" hidden>No courses match that filter yet.</p>
+    </section>
+
+    <section class="section tinted" aria-labelledby="features-title">
+      <div class="section-heading">
+        <p class="eyebrow">AI Features</p>
+        <h2 id="features-title">A smarter assistant for every study session</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span>🧠</span>
+          <h3>AI Study Buddy</h3>
+          <p>Ask questions, unblock confusion, and turn topics into practical next steps.</p>
+        </article>
+        <article class="feature-card">
+          <span>📝</span>
+          <h3>Course Summary Generator</h3>
+          <p>Convert long lessons into quick summaries, key ideas, and review notes.</p>
+        </article>
+        <article class="feature-card">
+          <span>🧭</span>
+          <h3>Personalized Learning Path</h3>
+          <p>Get course sequences tuned to your goal, pace, and current skill level.</p>
+        </article>
+        <article class="feature-card">
+          <span>📈</span>
+          <h3>Smart Progress Tracker</h3>
+          <p>Spot weak areas, celebrate streaks, and keep weekly goals realistic.</p>
+        </article>
+        <article class="feature-card">
+          <span>🔥</span>
+          <h3>Funny Roast Mode</h3>
+          <p>Need a playful nudge? Get motivational jokes that push without being mean.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section two-column" id="ai-buddy" aria-labelledby="buddy-title">
+      <div class="section-heading">
+        <p class="eyebrow">AI Study Buddy Demo</p>
+        <h2 id="buddy-title">Ask once, get a practical roadmap</h2>
+        <p>Try the preset question to see how LearnWise AI turns a broad goal into a clear plan.</p>
+      </div>
+      <div class="chat-panel" aria-live="polite">
+        <div class="chat-window" id="chatWindow">
+          <div class="chat-bubble bot">Hi, I’m your AI study buddy. I can turn career goals into focused learning steps.</div>
+        </div>
+        <button class="btn btn-secondary preset-question" type="button" id="presetQuestion">How do I become a Spring Boot developer?</button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="dashboard-title">
+      <div class="section-heading">
+        <p class="eyebrow">Student Dashboard Preview</p>
+        <h2 id="dashboard-title">Know what to do next</h2>
+      </div>
+      <div class="dashboard-grid">
+        <article class="dashboard-card continue-card">
+          <p class="muted">Continue Learning</p>
+          <h3>Spring Boot API Developer</h3>
+          <p>Next lesson: Building REST controllers</p>
+          <button class="btn btn-primary" type="button">Resume</button>
+        </article>
+        <article class="dashboard-card">
+          <p class="muted">Weekly Goal</p>
+          <h3>5 of 7 hours complete</h3>
+          <div class="progress"><span style="width: 71%"></span></div>
+        </article>
+        <article class="dashboard-card">
+          <p class="muted">Course Progress</p>
+          <div class="skill-row"><span>Java Core</span><div class="progress"><span style="width: 82%"></span></div></div>
+          <div class="skill-row"><span>Spring Boot</span><div class="progress"><span style="width: 48%"></span></div></div>
+          <div class="skill-row"><span>SQL</span><div class="progress"><span style="width: 64%"></span></div></div>
+        </article>
+        <article class="dashboard-card">
+          <p class="muted">Skill Signals</p>
+          <div class="badge-row">
+            <span>REST APIs</span>
+            <span>Git</span>
+            <span>Testing</span>
+            <span>Databases</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section pricing-section" id="pricing" aria-labelledby="pricing-title">
+      <div class="section-heading">
+        <p class="eyebrow">Pricing</p>
+        <h2 id="pricing-title">Start free, upgrade when you are ready</h2>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <h3>Starter</h3>
+          <p class="price">$0</p>
+          <p>Browse courses, save favorites, and try the AI buddy demo.</p>
+          <a class="btn btn-secondary" href="#courses">Try Free</a>
+        </article>
+        <article class="price-card featured-price">
+          <h3>Pro Learner</h3>
+          <p class="price">$19<span>/mo</span></p>
+          <p>Unlock all courses, AI summaries, smart progress, and learning paths.</p>
+          <a class="btn btn-primary" href="#courses">Get Started</a>
+        </article>
+        <article class="price-card">
+          <h3>Teams</h3>
+          <p class="price">Custom</p>
+          <p>Skill dashboards, group goals, and guided learning for teams.</p>
+          <a class="btn btn-secondary" href="#contact">Contact Us</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">Ready to learn with a sharper compass?</h2>
+        <p>Send a note and the LearnWise AI team will help you choose a path.</p>
+      </div>
+      <form class="contact-form">
+        <label>
+          <span>Name</span>
+          <input type="text" name="name" placeholder="Your name">
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" placeholder="you@example.com">
+        </label>
+        <label>
+          <span>Goal</span>
+          <textarea name="goal" rows="4" placeholder="What do you want to learn?"></textarea>
+        </label>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 LearnWise AI. Built for curious learners.</p>
+    <a href="#home">Back to top</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
