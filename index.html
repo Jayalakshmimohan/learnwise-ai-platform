@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LearnWise AI — a smart, AI-powered learning platform. Learn smarter, not harder." />
+  <title>LearnWise AI — Learn Smarter with AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- PWA: installable + offline + service-worker notifications -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#6d5efc" />
+  <link rel="apple-touch-icon" href="assets/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ========================= HEADER / NAVBAR ========================= -->
+  <header class="navbar" id="home">
+    <div class="container nav-inner">
+      <a href="#home" class="logo" aria-label="LearnWise AI home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </span>
+        <span class="logo-text">LearnWise <span class="logo-ai">AI</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#ai-buddy">AI Buddy</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <span class="theme-icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+        </button>
+        <button class="theme-toggle" id="settingsBtn" type="button" aria-label="AI settings" title="AI settings (API key)">⚙️</button>
+        <button class="btn btn-ghost" type="button">Login</button>
+        <button class="btn btn-primary" type="button">Get Started</button>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================= HERO ========================= -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="badge">✨ AI-powered learning, reimagined</span>
+          <h1>Learn Smarter, <br />Not Harder — with <span class="grad-text">AI</span></h1>
+          <p class="hero-sub">
+            LearnWise AI builds your personalized learning path, summarizes courses,
+            tracks your progress, and even roasts you when you slack off. Your own
+            study buddy that never sleeps.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" type="button">Start Learning Free</button>
+            <button class="btn btn-outline btn-lg" type="button">▶ Watch Demo</button>
+          </div>
+          <div class="hero-stats">
+            <div><strong>1,200+</strong><span>Courses</span></div>
+            <div><strong>85k</strong><span>Learners</span></div>
+            <div><strong>4.9★</strong><span>Avg Rating</span></div>
+          </div>
+        </div>
+
+        <!-- Hero card: AI learning recommendation -->
+        <aside class="hero-card" aria-label="AI learning recommendation">
+          <div class="hero-card-head">
+            <span class="ai-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="8" width="18" height="12" rx="2"></rect>
+                <path d="M12 8V4M8 4h8M9 13h.01M15 13h.01"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>AI Recommendation</strong>
+              <small>Based on your goals</small>
+            </div>
+          </div>
+          <p class="hero-card-text">
+            “You finished <b>HTML &amp; CSS Basics</b>. Next best step for a
+            full-stack path:”
+          </p>
+          <div class="hero-card-suggest">
+            <span class="mini-thumb" aria-hidden="true">JS</span>
+            <div>
+              <strong>JavaScript Mastery</strong>
+              <small>6h · Matches your goal 96%</small>
+            </div>
+            <span class="match-pill">96%</span>
+          </div>
+          <div class="hero-card-progress">
+            <span>Path completion</span>
+            <div class="bar"><i style="width:42%"></i></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================= COURSE CATEGORIES ========================= -->
+    <section class="section categories" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <h2>Explore by Category</h2>
+          <p>Pick a track and let the AI shape the rest.</p>
+        </div>
+        <div class="category-chips" id="categoryChips" role="tablist" aria-label="Course categories">
+          <button class="chip active" data-filter="all" type="button">All</button>
+          <button class="chip" data-filter="web" type="button">🌐 Web Development</button>
+          <button class="chip" data-filter="ai" type="button">🤖 AI &amp; ML</button>
+          <button class="chip" data-filter="cloud" type="button">☁️ Cloud</button>
+          <button class="chip" data-filter="uiux" type="button">🎨 UI/UX</button>
+          <button class="chip" data-filter="data" type="button">📊 Data Science</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= FEATURED COURSES ========================= -->
+    <section class="section courses" id="courses">
+      <div class="container">
+        <div class="section-head">
+          <h2>Featured Courses</h2>
+          <p>Hand-picked, AI-ranked for impact.</p>
+        </div>
+
+        <!-- Personalized recommendation banner (filled by JS after onboarding) -->
+        <div class="reco-banner" id="recoBanner" hidden>
+          <span class="reco-emoji" aria-hidden="true">🎯</span>
+          <p id="recoText">Recommended for you</p>
+          <button class="btn btn-light" id="recoApply" type="button">Show my picks</button>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="courseSearch" placeholder="Search courses or instructors..." aria-label="Search courses" />
+        </div>
+
+        <div class="course-grid" id="courseGrid">
+          <!-- Card -->
+          <article class="course-card" data-category="web" data-title="responsive web development bootcamp aisha khan">
+            <div class="thumb thumb-web" aria-hidden="true"><span>&lt;/&gt;</span></div>
+            <div class="course-body">
+              <span class="tag">Web Development</span>
+              <h3>Responsive Web Dev Bootcamp</h3>
+              <p class="instructor">👩‍🏫 Aisha Khan</p>
+              <div class="course-meta">
+                <span class="rating">⭐ 4.8 <small>(2.1k)</small></span>
+                <span class="price">₹499</span>
+              </div>
+              <button class="btn btn-primary btn-block enroll-btn" type="button">Enroll Now</button>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="ai" data-title="deep learning with python ravi menon">
+            <div class="thumb thumb-ai" aria-hidden="true"><span>🤖</span></div>
+            <div class="course-body">
+              <span class="tag">AI &amp; ML</span>
+              <h3>Deep Learning with Python</h3>
+              <p class="instructor">👨‍🏫 Ravi Menon</p>
+              <div class="course-meta">
+                <span class="rating">⭐ 4.9 <small>(3.4k)</small></span>
+                <span class="price">₹799</span>
+              </div>
+              <button class="btn btn-primary btn-block enroll-btn" type="button">Enroll Now</button>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="cloud" data-title="aws cloud practitioner sara thomas">
+            <div class="thumb thumb-cloud" aria-hidden="true"><span>☁️</span></div>
+            <div class="course-body">
+              <span class="tag">Cloud</span>
+              <h3>AWS Cloud Practitioner</h3>
+              <p class="instructor">👩‍🏫 Sara Thomas</p>
+              <div class="course-meta">
+                <span class="rating">⭐ 4.7 <small>(1.8k)</small></span>
+                <span class="price">₹599</span>
+              </div>
+              <button class="btn btn-primary btn-block enroll-btn" type="button">Enroll Now</button>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="uiux" data-title="ui ux design fundamentals leo dsouza figma">
+            <div class="thumb thumb-uiux" aria-hidden="true"><span>🎨</span></div>
+            <div class="course-body">
+              <span class="tag">UI/UX</span>
+              <h3>UI/UX Design Fundamentals</h3>
+              <p class="instructor">👨‍🏫 Leo D'Souza</p>
+              <div class="course-meta">
+                <span class="rating">⭐ 4.8 <small>(1.2k)</small></span>
+                <span class="price">₹449</span>
+              </div>
+              <button class="btn btn-primary btn-block enroll-btn" type="button">Enroll Now</button>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="data" data-title="data science with python priya nair pandas">
+            <div class="thumb thumb-data" aria-hidden="true"><span>📊</span></div>
+            <div class="course-body">
+              <span class="tag">Data Science</span>
+              <h3>Data Science with Python</h3>
+              <p class="instructor">👩‍🏫 Priya Nair</p>
+              <div class="course-meta">
+                <span class="rating">⭐ 4.9 <small>(2.7k)</small></span>
+                <span class="price">₹899</span>
+              </div>
+              <button class="btn btn-primary btn-block enroll-btn" type="button">Enroll Now</button>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="web" data-title="spring boot rest apis arjun rao java backend">
+            <div class="thumb thumb-web" aria-hidden="true"><span>🍃</span></div>
+            <div class="course-body">
+              <span class="tag">Web Development</span>
+              <h3>Spring Boot REST APIs</h3>
+              <p class="instructor">👨‍🏫 Arjun Rao</p>
+              <div class="course-meta">
+                <span class="rating">⭐ 4.8 <small>(1.5k)</small></span>
+                <span class="price">₹699</span>
+              </div>
+              <button class="btn btn-primary btn-block enroll-btn" type="button">Enroll Now</button>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="ai" data-title="prompt engineering for everyone meera iyer llm">
+            <div class="thumb thumb-ai" aria-hidden="true"><span>✨</span></div>
+            <div class="course-body">
+              <span class="tag">AI &amp; ML</span>
+              <h3>Prompt Engineering 101</h3>
+              <p class="instructor">👩‍🏫 Meera Iyer</p>
+              <div class="course-meta">
+                <span class="rating">⭐ 4.7 <small>(980)</small></span>
+                <span class="price">₹399</span>
+              </div>
+              <button class="btn btn-primary btn-block enroll-btn" type="button">Enroll Now</button>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="cloud" data-title="docker and kubernetes karthik s devops">
+            <div class="thumb thumb-cloud" aria-hidden="true"><span>🐳</span></div>
+            <div class="course-body">
+              <span class="tag">Cloud</span>
+              <h3>Docker &amp; Kubernetes</h3>
+              <p class="instructor">👨‍🏫 Karthik S</p>
+              <div class="course-meta">
+                <span class="rating">⭐ 4.8 <small>(1.1k)</small></span>
+                <span class="price">₹749</span>
+              </div>
+              <button class="btn btn-primary btn-block enroll-btn" type="button">Enroll Now</button>
+            </div>
+          </article>
+        </div>
+
+        <p class="no-results" id="noResults" hidden>No courses found. Try another search 🤔</p>
+      </div>
+    </section>
+
+    <!-- ========================= AI FEATURES ========================= -->
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Your AI Superpowers</h2>
+          <p>Five smart tools that do the heavy lifting.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3>AI Study Buddy</h3>
+            <p>Ask anything, anytime. Get instant explanations and roadmaps tailored to you.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Course Summary Generator</h3>
+            <p>Turn a 6-hour course into a crisp, exam-ready summary in seconds.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🧭</div>
+            <h3>Personalized Learning Path</h3>
+            <p>The AI sequences exactly what to learn next based on your goals.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Smart Progress Tracker</h3>
+            <p>Visual streaks and insights that keep you honest and motivated.</p>
+          </div>
+          <div class="feature-card feature-roast">
+            <div class="feature-icon">🔥</div>
+            <h3>Funny Roast Mode</h3>
+            <p>For your pending courses: <em>"Course collect panna easy... complete panna dhaan mass."</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= AI STUDY BUDDY DEMO ========================= -->
+    <section class="section ai-buddy" id="ai-buddy">
+      <div class="container ai-buddy-inner">
+        <div class="ai-buddy-copy">
+          <span class="badge">🤝 Meet your AI Buddy</span>
+          <h2>Stuck? Just ask.</h2>
+          <p>Try a real question and watch LearnWise AI map out a roadmap for you. No fluff, just the next steps.</p>
+          <p class="thanglish-note">AI Buddy: <em>"Dei, one course at a time please."</em></p>
+        </div>
+
+        <div class="chat" aria-label="AI Study Buddy chat demo">
+          <div class="chat-head">
+            <span class="ai-avatar small" aria-hidden="true">🤖</span>
+            <div>
+              <strong>LearnWise Buddy</strong>
+              <small class="status">● online</small>
+            </div>
+            <small class="memory-badge" id="memoryBadge" title="Your AI remembers your history">🧠 learning about you</small>
+          </div>
+          <!-- Mentor Switch: same memory of you, different voice -->
+          <div class="persona-bar" id="personaBar" aria-label="Choose mentor personality"></div>
+          <div class="chat-body" id="chatBody">
+            <div class="msg msg-ai">
+              <p>Vanakkam! 👋 Naan un study buddy. Ask me how to learn anything — Spring Boot, Python, AI, edhuvum kekka da! 😎</p>
+            </div>
+          </div>
+          <div class="chat-suggestions" id="chatSuggestions">
+            <button class="preset-q chip-q" type="button">How do I become a Spring Boot developer?</button>
+            <button class="preset-q chip-q" type="button">Roadmap to learn Python</button>
+            <button class="preset-q chip-q" type="button">Motivate me 🔥</button>
+          </div>
+          <form class="chat-input" id="chatForm">
+            <input type="text" id="chatInput" placeholder="Ask anything... (e.g. how to learn React)" autocomplete="off" aria-label="Ask the AI buddy" />
+            <button class="btn btn-primary" type="submit" id="chatSend" aria-label="Send">➤</button>
+          </form>
+          <p class="chat-hint" id="chatHint">⚡ Tip: add your free Groq key in ⚙️ Settings for smarter, live replies.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= STUDENT DASHBOARD PREVIEW ========================= -->
+    <section class="section dashboard" id="dashboard">
+      <div class="container">
+        <div class="section-head">
+          <h2>Your Dashboard, Always One Step Ahead</h2>
+          <p>A peek at how LearnWise keeps your learning on track.</p>
+        </div>
+
+        <div class="dash-grid">
+          <div class="dash-card streak-card">
+            <span class="tag">Daily Streak</span>
+            <div class="streak-flame">🔥 <span id="streakCount">0</span></div>
+            <p class="muted" id="streakMsg">Start your streak today da! 🚀</p>
+            <button class="btn btn-primary btn-block" id="studiedBtn" type="button">I studied today ✅</button>
+          </div>
+
+          <div class="dash-card continue-card">
+            <span class="tag">Continue Learning</span>
+            <h3>JavaScript Mastery</h3>
+            <p class="instructor">Module 4 · Async &amp; Promises</p>
+            <div class="progress" data-target="68">
+              <div class="progress-bar"><i></i></div>
+              <span class="progress-val">0%</span>
+            </div>
+            <button class="btn btn-primary btn-block" type="button">Resume ▶</button>
+          </div>
+
+          <div class="dash-card">
+            <span class="tag">Weekly Goal</span>
+            <h3>5 hrs / week</h3>
+            <div class="progress" data-target="80">
+              <div class="progress-bar"><i></i></div>
+              <span class="progress-val">0%</span>
+            </div>
+            <p class="muted">4 of 5 hrs done — keep going! 🚀</p>
+          </div>
+
+          <div class="dash-card">
+            <span class="tag">Course Progress</span>
+            <div class="mini-progress-list">
+              <div class="progress" data-target="92">
+                <div class="progress-label"><span>HTML &amp; CSS</span><span class="progress-val">0%</span></div>
+                <div class="progress-bar"><i></i></div>
+              </div>
+              <div class="progress" data-target="55">
+                <div class="progress-label"><span>Python</span><span class="progress-val">0%</span></div>
+                <div class="progress-bar"><i></i></div>
+              </div>
+              <div class="progress" data-target="30">
+                <div class="progress-label"><span>AWS</span><span class="progress-val">0%</span></div>
+                <div class="progress-bar"><i></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card skills-card">
+            <span class="tag">Skills Gained</span>
+            <div class="skill-tags">
+              <span>HTML5</span><span>CSS</span><span>Flexbox</span>
+              <span>JavaScript</span><span>Git</span><span>REST APIs</span>
+              <span>Python</span><span>SQL</span>
+            </div>
+          </div>
+
+          <!-- ===== Daily Learning Alarm card ===== -->
+          <div class="dash-card alarm-card" id="alarmCard">
+            <span class="tag">⏰ Daily Learning Alarm</span>
+            <h3>AI Learning Alarm</h3>
+            <p class="muted">Set your daily learning time. LearnWise AI will remind you before your course becomes another bookmark. 😄</p>
+
+            <div class="alarm-fields">
+              <label>Learning goal
+                <input type="text" id="alarmGoal" placeholder="e.g. Spring Boot session" />
+              </label>
+              <label>Reminder time
+                <input type="time" id="alarmTime" />
+              </label>
+            </div>
+
+            <div class="alarm-actions">
+              <button class="btn btn-primary" id="alarmEnable" type="button">🔔 Enable Alarm</button>
+              <button class="btn btn-outline" id="alarmDisable" type="button">Disable Alarm</button>
+            </div>
+
+            <p class="alarm-status" id="alarmStatus">Status: alarm off</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= FUTURE SELF ENGINE ========================= -->
+    <section class="section future-self" id="future-self">
+      <div class="container">
+        <div class="section-head">
+          <h2>Meet Your Two Future Selves</h2>
+          <p>One year from now, you'll have written one of these letters. AI shows you both — today decides which is real.</p>
+        </div>
+        <div class="fs-cta">
+          <button class="btn btn-primary btn-lg" id="fsGenerate" type="button">✨ Show me my two futures</button>
+        </div>
+        <div class="fs-result" id="fsResult" hidden>
+          <article class="fs-letter fs-win">
+            <header>🌟 Future You — <b>who stayed consistent</b></header>
+            <div class="fs-body" id="fsSuccess"></div>
+          </article>
+          <article class="fs-letter fs-quit">
+            <header>🥲 Future You — <b>who gave up</b></header>
+            <div class="fs-body" id="fsQuit"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= COURSE GRAVEYARD ========================= -->
+    <section class="section graveyard" id="graveyard">
+      <div class="container">
+        <div class="section-head">
+          <h2>Course Graveyard 🪦</h2>
+          <p>Courses you enrolled in… and ghosted. Each one gets the epitaph it deserves. Enroll in a course above to (sadly) fill this up.</p>
+        </div>
+        <p class="graveyard-empty" id="graveyardEmpty">No graves yet — your courses are still alive. Keep it that way da! 🌱</p>
+        <div class="graveyard-grid" id="graveyardGrid"></div>
+      </div>
+    </section>
+
+    <!-- ========================= PRICING ========================= -->
+    <section class="section pricing" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simple, Honest Pricing</h2>
+          <p>Start free. Upgrade when you're ready to go pro.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <h3>Free</h3>
+            <p class="price-amount">₹0<span>/mo</span></p>
+            <ul>
+              <li>✔ 50+ free courses</li>
+              <li>✔ AI Study Buddy (limited)</li>
+              <li>✔ Basic progress tracker</li>
+              <li class="off">✘ Roast Mode</li>
+            </ul>
+            <button class="btn btn-outline btn-block" type="button">Get Started</button>
+          </div>
+          <div class="price-card featured">
+            <span class="popular">Most Popular</span>
+            <h3>Pro</h3>
+            <p class="price-amount">₹499<span>/mo</span></p>
+            <ul>
+              <li>✔ All 1,200+ courses</li>
+              <li>✔ Unlimited AI Study Buddy</li>
+              <li>✔ Personalized learning paths</li>
+              <li>✔ Roast Mode 🔥</li>
+            </ul>
+            <button class="btn btn-primary btn-block" type="button">Go Pro</button>
+          </div>
+          <div class="price-card">
+            <h3>Teams</h3>
+            <p class="price-amount">₹1,999<span>/mo</span></p>
+            <ul>
+              <li>✔ Everything in Pro</li>
+              <li>✔ Up to 10 seats</li>
+              <li>✔ Team analytics</li>
+              <li>✔ Priority support</li>
+            </ul>
+            <button class="btn btn-outline btn-block" type="button">Contact Sales</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= TESTIMONIALS ========================= -->
+    <section class="section testimonials" id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <h2>Loved by Learners</h2>
+          <p>Real words from real students.</p>
+        </div>
+        <div class="testi-grid">
+          <figure class="testi-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <blockquote>“The AI roadmap feature is unreal. I went from zero to building APIs in 8 weeks.”</blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true">DK</span>
+              <div><strong>Dinesh K.</strong><small>Backend Developer</small></div>
+            </figcaption>
+          </figure>
+          <figure class="testi-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <blockquote>“Roast Mode is hilarious but it genuinely got me to finish my pending courses 😂.”</blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true">SN</span>
+              <div><strong>Sneha N.</strong><small>Data Analyst</small></div>
+            </figcaption>
+          </figure>
+          <figure class="testi-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <blockquote>“Course summaries saved me hours before exams. This is the future of learning.”</blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true">AM</span>
+              <div><strong>Arun M.</strong><small>CS Student</small></div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= CTA STRIP ========================= -->
+    <section class="cta-strip" id="contact">
+      <div class="container cta-inner">
+        <div>
+          <h2>Ready to learn the smart way?</h2>
+          <p>Join 85,000+ learners leveling up with their AI buddy.</p>
+        </div>
+        <button class="btn btn-light btn-lg" type="button">Get Started — It's Free</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================= FOOTER ========================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </span>
+          <span class="logo-text">LearnWise <span class="logo-ai">AI</span></span>
+        </a>
+        <p>Your smart learning assistant. Learn smarter, not harder.</p>
+        <div class="socials">
+          <a href="#" aria-label="Twitter">🐦</a>
+          <a href="#" aria-label="LinkedIn">💼</a>
+          <a href="#" aria-label="YouTube">▶️</a>
+          <a href="#" aria-label="Instagram">📸</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="#courses">Courses</a>
+        <a href="#ai-buddy">AI Buddy</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#dashboard">Dashboard</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Project Links</h4>
+        <!-- TODO: replace with your real links -->
+        <a href="https://github.com/your-username/learnwise-ai" target="_blank" rel="noopener">⭐ GitHub Repo</a>
+        <a href="https://your-username.github.io/learnwise-ai/" target="_blank" rel="noopener">🚀 Live Demo</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 LearnWise AI · Built with 💜 using HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- ========================= ONBOARDING MODAL ========================= -->
+  <div class="modal-overlay" id="onboardOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+      <div class="modal-brand">
+        <span class="logo-mark" aria-hidden="true">🎓</span>
+        <strong>LearnWise <span class="logo-ai">AI</span></strong>
+      </div>
+      <h2 id="onboardTitle">Let's set up your learning 🚀</h2>
+      <p class="modal-sub">Tell me about you — I'll personalize your courses & roast you when you slack. 😎</p>
+
+      <form id="onboardForm">
+        <label>What should I call you?
+          <input type="text" id="obName" placeholder="e.g. Karthik" required />
+        </label>
+
+        <label>What do you want to learn?
+          <input type="text" id="obGoal" list="goalList" placeholder="e.g. Spring Boot, Python, AI, Web Dev" required />
+          <datalist id="goalList">
+            <option value="Web Development"></option>
+            <option value="Spring Boot / Java"></option>
+            <option value="Python"></option>
+            <option value="AI & Machine Learning"></option>
+            <option value="Cloud / AWS"></option>
+            <option value="Data Science"></option>
+            <option value="UI/UX Design"></option>
+            <option value="DevOps / Docker"></option>
+          </datalist>
+        </label>
+
+        <div class="form-row">
+          <label>Your level
+            <select id="obLevel">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </label>
+          <label>Daily time
+            <select id="obTime">
+              <option value="30 mins">30 mins</option>
+              <option value="1 hour" selected>1 hour</option>
+              <option value="2 hours">2 hours</option>
+            </select>
+          </label>
+        </div>
+
+        <button class="btn btn-primary btn-block btn-lg" type="submit">Build my path ✨</button>
+        <button class="btn btn-ghost btn-block" type="button" id="onboardSkip">Skip for now</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================= SETTINGS MODAL (API key) ========================= -->
+  <div class="modal-overlay" id="settingsOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <button class="modal-close" id="settingsClose" type="button" aria-label="Close">✕</button>
+      <h2 id="settingsTitle">⚙️ AI Settings</h2>
+      <p class="modal-sub">Paste your <b>free Groq API key</b> to unlock live AI replies. It's stored only in <b>your browser</b> (localStorage) — never uploaded or committed to GitHub.</p>
+
+      <label>Groq API Key
+        <input type="password" id="apiKeyInput" placeholder="gsk_..." autocomplete="off" />
+      </label>
+      <p class="modal-hint">
+        🔑 Get a free key: <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>
+        — sign up, create a key, paste it here. No card needed.
+      </p>
+
+      <div class="form-row">
+        <button class="btn btn-primary btn-block" id="apiKeySave" type="button">Save key</button>
+        <button class="btn btn-outline btn-block" id="apiKeyClear" type="button">Clear</button>
+      </div>
+      <p class="api-status" id="apiStatus">Status: offline mode (built-in buddy)</p>
+    </div>
+  </div>
+
+  <!-- ========================= DAILY NUDGE TOAST ========================= -->
+  <div class="nudge-toast" id="nudgeToast" hidden>
+    <span class="nudge-avatar" aria-hidden="true">🤖</span>
+    <div class="nudge-body">
+      <strong>LearnWise Buddy</strong>
+      <p id="nudgeText">Dei, padikka time aachu da! 🔥</p>
+    </div>
+    <button class="nudge-close" id="nudgeClose" type="button" aria-label="Dismiss">✕</button>
+  </div>
+
+  <!-- ========================= ALARM REMINDER MODAL ========================= -->
+  <div class="modal-overlay" id="alarmOverlay" hidden>
+    <div class="modal alarm-modal" role="dialog" aria-modal="true" aria-labelledby="alarmModalTitle">
+      <div class="alarm-ring" aria-hidden="true">⏰</div>
+      <h2 id="alarmModalTitle">LearnWise AI Reminder</h2>
+      <p class="alarm-msg" id="alarmModalMsg">Time for your session da!</p>
+      <div class="form-row">
+        <button class="btn btn-primary btn-block" id="alarmStartBtn" type="button">Let's learn 🚀</button>
+        <button class="btn btn-ghost btn-block" id="alarmSnoozeBtn" type="button">Snooze 5 min</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

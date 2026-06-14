@@ -1,0 +1,11 @@
+{
+  "name": "learnwise-ai",
+  "version": "1.0.0",
+  "description": "A modern, responsive, AI-powered learning platform built with HTML, CSS & vanilla JavaScript.",
+  "scripts": {
+    "start": "npx serve -l 5500 .",
+    "dev": "npx serve -l 5500 ."
+  },
+  "keywords": ["learning-platform", "ai", "html", "css", "javascript", "responsive"],
+  "license": "MIT"
+}
